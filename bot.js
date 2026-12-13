@@ -18,18 +18,17 @@ CROWVERSE — это вселенная коллекционных ворон, �
 <b>Твоя история начинается с одной вороны.</b>`;
 
 const MENU = {
-  keyboard: [
+  inline_keyboard: [
     [{
       text: '🎮 Запустить игру',
       web_app: { url: WEBAPP_URL },
       style: 'primary'
     }],
     [
-      { text: '📖 Об игре', style: 'danger' },
-      { text: '👤 Мой профиль', style: 'success' }
+      { text: '📖 Об игре', callback_data: 'about' },
+      { text: '👤 Мой профиль', callback_data: 'profile' }
     ]
-  ],
-  resize_keyboard: true
+  ]
 };
 
 async function telegram(env, method, data) {
@@ -79,8 +78,8 @@ function escapeHtml(value = '') {
   })[char]);
 }
 
-async function showProfile(env, message) {
-  const telegramId = String(message.from.id);
+async function showProfile(env, chatId, user) {
+  const telegramId = String(user.id);
 
   const player = await env.DB.prepare(`
     SELECT id, display_name, telegram_username
@@ -91,7 +90,7 @@ async function showProfile(env, message) {
   if (!player) {
     return sendMessage(
       env,
-      message.chat.id,
+      chatId,
       '👤 <b>Твой профиль ещё не создан.</b>\n\nСначала запусти игру и пройди первый вход. После этого здесь появится твоя статистика.',
       { reply_markup: MENU }
     );
@@ -127,7 +126,7 @@ async function showProfile(env, message) {
 
 Твой игровой профиль сохранён в CROWVERSE.`;
 
-  return sendMessage(env, message.chat.id, text, {
+  return sendMessage(env, chatId, text, {
     reply_markup: MENU
   });
 }
@@ -142,6 +141,20 @@ export async function handleTelegramUpdate(update, env) {
 
     if (callback.data === 'back_menu') {
       return showMenu(env, callback.message.chat.id);
+    }
+
+    if (callback.data === 'about') {
+      return sendMessage(env, callback.message.chat.id, ABOUT_TEXT, {
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: '↩ Назад в меню', callback_data: 'back_menu' }]
+          ]
+        }
+      });
+    }
+
+    if (callback.data === 'profile') {
+      return showProfile(env, callback.message.chat.id, callback.from);
     }
 
     return;
@@ -167,7 +180,7 @@ export async function handleTelegramUpdate(update, env) {
   }
 
   if (text === '👤 Мой профиль') {
-    return showProfile(env, message);
+    return showProfile(env, message.chat.id, message.from);
   }
 
   if (text === '🎮 Запустить игру') {
