@@ -23,9 +23,19 @@ function showError(message) {
 }
 
 async function loadPlayer() {
-  if (!tg || !tg.initData) {
-    showError('Открой CROWVERSE через Telegram-бота.');
-    profileButton.textContent = 'Не авторизован';
+  if (!tg) {
+    showError('Диагностика: Telegram WebApp SDK не найден.');
+    profileButton.textContent = 'SDK не найден';
+    return;
+  }
+
+  if (!tg.initData) {
+    showError(
+      'Диагностика: Telegram WebApp найден, но initData пустой. ' +
+      'Платформа: ' + (tg.platform || 'неизвестна') +
+      '. Версия: ' + (tg.version || 'неизвестна')
+    );
+    profileButton.textContent = 'Нет initData';
     return;
   }
 
