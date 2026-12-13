@@ -19,6 +19,11 @@ CROWVERSE — это вселенная коллекционных ворон, �
 
 const MENU = {
   inline_keyboard: [
+    [{
+      text: '🎮 Запустить игру',
+      web_app: { url: WEBAPP_URL },
+      style: 'primary'
+    }],
     [
       { text: '📖 Об игре', callback_data: 'about' },
       { text: '👤 Мой профиль', callback_data: 'profile' }
@@ -55,6 +60,10 @@ async function sendMessage(env, chatId, text, extra = {}) {
 }
 
 async function showMenu(env, chatId) {
+  await sendMessage(env, chatId, 'Меню CROWVERSE обновлено.', {
+    reply_markup: { remove_keyboard: true }
+  });
+
   return sendMessage(
     env,
     chatId,
