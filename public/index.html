@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#a77ce9">
+  <title>CROWVERSE</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">♛</div>
+        <div>
+          <div class="brand-name">CROWVERSE</div>
+          <div class="brand-subtitle">Вселенная ворон</div>
+        </div>
+      </div>
+      <button class="profile-button" id="profileButton">Профиль</button>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div class="welcome-label">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+        <h1>Добро пожаловать<br>в CROWVERSE</h1>
+        <p>Создай свою коллекцию. Вырасти редких ворон. Построй собственный мир.</p>
+      </section>
+
+      <section class="queen-card">
+        <div class="queen-glow"></div>
+        <div class="queen-placeholder">
+          <div class="queen-crown">♛</div>
+          <div class="queen-bird">🐦‍⬛</div>
+          <div class="queen-name">ВЕРХОВНАЯ ВОРОНА</div>
+          <div class="queen-caption">Главная хранительница CROWVERSE</div>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card">
+          <span class="stat-icon">🐛</span>
+          <span class="stat-value" id="food">0</span>
+          <span class="stat-label">Корм</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🐦‍⬛</span>
+          <span class="stat-value" id="birds">0</span>
+          <span class="stat-label">Вороны</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🏡</span>
+          <span class="stat-value" id="rooms">1</span>
+          <span class="stat-label">Комнаты</span>
+        </div>
+      </section>
+
+      <section class="nest-card">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ТВОЁ ПЕРВОЕ ПРИКЛЮЧЕНИЕ</span>
+            <h2>Первое гнездо</h2>
+          </div>
+          <span class="nest-icon">🥚</span>
+        </div>
+        <p>В твоём гнезде появится первая ворона. Её история начнётся с маленького яйца.</p>
+        <div class="nest-status" id="nestStatus">Гнездо ждёт своего хозяина</div>
+        <button class="primary-button" id="hatchButton">Начать высиживание</button>
+        <div class="timer" id="timer"></div>
+      </section>
+
+      <section class="section-title">
+        <h2>Твой воронник</h2>
+        <span>1 комната</span>
+      </section>
+
+      <section class="room-card">
+        <div class="room-art">🏡</div>
+        <div class="room-info">
+          <strong>Комната №1</strong>
+          <span>Твоё первое уютное гнездо</span>
+        </div>
+        <span class="room-arrow">›</span>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active"><span>🏠</span>Главная</button>
+      <button class="nav-item"><span>🐦‍⬛</span>Коллекция</button>
+      <button class="nav-item"><span>🏡</span>Комнаты</button>
+      <button class="nav-item"><span>👤</span>Профиль</button>
+    </nav>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
