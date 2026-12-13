@@ -1,3 +1,4 @@
+import { handleTelegramUpdate } from './bot.js';
 import { Hono } from 'hono';
 
 const app = new Hono();
@@ -188,6 +189,27 @@ async function authenticate(c) {
     }, 500);
   }
 }
+
+app.post('/telegram/webhook', async (c) => {
+  const secret = c.req.header('X-Telegram-Bot-Api-Secret-Token');
+
+  if (!c.env.BOT_WEBHOOK_SECRET || secret !== c.env.BOT_WEBHOOK_SECRET) {
+    return c.json({ error: 'Unauthorized' }, 401);
+  }
+
+  if (!c.env.BOT_TOKEN || !c.env.DB) {
+    return c.json({ error: 'Bot is not configured' }, 503);
+  }
+
+  try {
+    const update = await c.req.json();
+    await handleTelegramUpdate(update, c.env);
+    return c.json({ ok: true });
+  } catch (error) {
+    console.error('Telegram webhook error:', error);
+    return c.json({ ok: false }, 500);
+  }
+});
 
 app.get('/api/health', (c) => {
   return c.json({
