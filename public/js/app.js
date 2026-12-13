@@ -1,4 +1,6 @@
-const tg = window.Telegram?.WebApp;
+function getTelegramWebApp() {
+  return window.Telegram?.WebApp || null;
+}
 
 const foodElement = document.getElementById('food');
 const birdsElement = document.getElementById('birds');
@@ -9,6 +11,8 @@ const timer = document.getElementById('timer');
 const profileButton = document.getElementById('profileButton');
 
 let currentPlayer = null;
+
+const tg = getTelegramWebApp();
 
 if (tg) {
   tg.ready();
@@ -23,6 +27,8 @@ function showError(message) {
 }
 
 async function loadPlayer() {
+  const tg = getTelegramWebApp();
+
   if (!tg) {
     showError('Диагностика: Telegram WebApp SDK не найден.');
     profileButton.textContent = 'SDK не найден';
